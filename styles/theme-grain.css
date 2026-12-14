@@ -132,7 +132,12 @@ kbd { border-radius: 0; border-color: var(--line); color: var(--muted); }
 .dz-hint { color: var(--dim); }
 .dz-actions button { border-radius: 0; }
 .dz-actions .primary { background: #fff; border-color: #fff; color: #0a0a0a; }
-.dock-toggle { border-radius: 0; background: rgba(10, 10, 10, 0.88); }
+.dock-toggle, .stage-link { border-radius: 0; background: rgba(10, 10, 10, 0.88); }
+.stage-link { color: #888; }
+.stage-link:hover { color: #fff; background: #161616; }
+.gh-star:hover { color: #f0a23c; }
+.stage-link::after { border-radius: 0; font-family: var(--mono); }
+.gh-count { border-radius: 0; font-family: var(--mono); }
 
 /* ---------- Controls ---------- */
 .ctl label, .ctl-label { color: var(--muted); }

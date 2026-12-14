@@ -442,3 +442,20 @@ const localDev = ['localhost', '127.0.0.1'].includes(location.hostname) && !new 
 if ('serviceWorker' in navigator && !localDev) {
   navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Offline mode unavailable:', err));
 }
+
+// Star count on the GitHub button (GitHub's public API; cached for the session, hidden when 0 or offline)
+(async () => {
+  const el = $('#gh-count');
+  const show = (n) => { if (n > 0) { el.textContent = n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n); el.hidden = false; } };
+  const cached = sessionStorage.getItem('studio.stars');
+  if (cached !== null) return show(+cached);
+  try {
+    const res = await fetch('https://api.github.com/repos/sanjaysureshv/ascii-wallpaper-studio', { headers: { Accept: 'application/vnd.github+json' } });
+    if (!res.ok) return;
+    const n = (await res.json()).stargazers_count | 0;
+    sessionStorage.setItem('studio.stars', String(n));
+    show(n);
+  } catch {
+    // offline or blocked: the button still works without the number
+  }
+})();
