@@ -1,0 +1,285 @@
+{
+  "name": "asciify-engine",
+  "version": "5.1.32",
+  "description": "The ASCII engine for the web and the terminal: interface components and animated backgrounds drawn in characters on the GPU, image, GIF, video and 3D to ASCII in the browser, Node and the edge, text banners, a CLI and an agent skill.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "asciify-engine": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./core": {
+      "import": {
+        "types": "./dist/core.d.ts",
+        "default": "./dist/core.js"
+      },
+      "require": {
+        "types": "./dist/core.d.cts",
+        "default": "./dist/core.cjs"
+      }
+    },
+    "./headless": {
+      "import": {
+        "types": "./dist/headless.d.ts",
+        "default": "./dist/headless.js"
+      },
+      "require": {
+        "types": "./dist/headless.d.cts",
+        "default": "./dist/headless.cjs"
+      }
+    },
+    "./model": {
+      "import": {
+        "types": "./dist/model.d.ts",
+        "default": "./dist/model.js"
+      },
+      "require": {
+        "types": "./dist/model.d.cts",
+        "default": "./dist/model.cjs"
+      }
+    },
+    "./decode": {
+      "import": {
+        "types": "./dist/decode.d.ts",
+        "default": "./dist/decode.js"
+      },
+      "require": {
+        "types": "./dist/decode.d.cts",
+        "default": "./dist/decode.cjs"
+      }
+    },
+    "./diagram": {
+      "import": {
+        "types": "./dist/diagram.d.ts",
+        "default": "./dist/diagram.js"
+      },
+      "require": {
+        "types": "./dist/diagram.d.cts",
+        "default": "./dist/diagram.cjs"
+      }
+    },
+    "./mcp": {
+      "import": {
+        "types": "./dist/mcp.d.ts",
+        "default": "./dist/mcp.js"
+      },
+      "require": {
+        "types": "./dist/mcp.d.cts",
+        "default": "./dist/mcp.cjs"
+      }
+    },
+    "./hover": {
+      "import": {
+        "types": "./dist/hover.d.ts",
+        "default": "./dist/hover.js"
+      },
+      "require": {
+        "types": "./dist/hover.d.cts",
+        "default": "./dist/hover.cjs"
+      }
+    },
+    "./studio": {
+      "import": {
+        "types": "./dist/studio.d.ts",
+        "default": "./dist/studio.js"
+      },
+      "require": {
+        "types": "./dist/studio.d.cts",
+        "default": "./dist/studio.cjs"
+      }
+    },
+    "./field": {
+      "import": {
+        "types": "./dist/field.d.ts",
+        "default": "./dist/field.js"
+      },
+      "require": {
+        "types": "./dist/field.d.cts",
+        "default": "./dist/field.cjs"
+      }
+    },
+    "./backgrounds": {
+      "import": {
+        "types": "./dist/backgrounds.d.ts",
+        "default": "./dist/backgrounds.js"
+      },
+      "require": {
+        "types": "./dist/backgrounds.d.cts",
+        "default": "./dist/backgrounds.cjs"
+      }
+    },
+    "./components": {
+      "import": {
+        "types": "./dist/components.d.ts",
+        "default": "./dist/components.js"
+      },
+      "require": {
+        "types": "./dist/components.d.cts",
+        "default": "./dist/components.cjs"
+      }
+    },
+    "./kit": {
+      "import": {
+        "types": "./dist/kit.d.ts",
+        "default": "./dist/kit.js"
+      },
+      "require": {
+        "types": "./dist/kit.d.cts",
+        "default": "./dist/kit.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./terminal": {
+      "import": {
+        "types": "./dist/terminal.d.ts",
+        "default": "./dist/terminal.js"
+      },
+      "require": {
+        "types": "./dist/terminal.d.cts",
+        "default": "./dist/terminal.cjs"
+      }
+    },
+    "./live": {
+      "import": {
+        "types": "./dist/live.d.ts",
+        "default": "./dist/live.js"
+      },
+      "require": {
+        "types": "./dist/live.d.cts",
+        "default": "./dist/live.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "fonts",
+    "skills/asciify-engine",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "examples/media-background.ts",
+    "examples/studio-composition.ts",
+    "examples/layered-composition.ts",
+    "examples/print-composition.ts",
+    "THIRD_PARTY.md",
+    "licenses",
+    "examples/living-image.ts",
+    "examples/glyph-field.ts",
+    "examples/three-live.ts",
+    "STABILITY.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "release:patch": "npm version patch",
+    "release:minor": "npm version minor",
+    "release:major": "npm version major",
+    "release:push": "git push origin main --follow-tags",
+    "prepublishOnly": "npm run build",
+    "test:browser": "node tests/serve-browser.mjs",
+    "test:hover": "node tests/hover-browser.mjs",
+    "test:finish": "node tests/hero-finish-browser.mjs",
+    "test:studio": "node tests/studio-browser.mjs",
+    "test:parity": "node tests/studio-parity-browser.mjs",
+    "bench:looks": "node tests/hover-cost-browser.mjs",
+    "bench:dither": "node scripts/benchmark-dither.mjs",
+    "bench:hover": "node scripts/benchmark-hover-fields.mjs",
+    "test:visual": "node tests/visual-browser.mjs",
+    "test:effects": "node tests/field-effects-browser.mjs",
+    "test:headless": "node tests/headless-node.mjs",
+    "build:glyphs": "node scripts/build-glyph-table.mjs",
+    "test:element": "node tests/element-source-browser.mjs",
+    "test:gpu-text": "node tests/headless-gpu-browser.mjs",
+    "test:field-worker": "node tests/field-worker-browser.mjs",
+    "test:field-element": "node tests/field-element-browser.mjs",
+    "test:cli": "node tests/cli-node.mjs",
+    "test:skill": "node tests/skill-commands.mjs",
+    "test:model": "node tests/model-browser.mjs",
+    "test:background": "node tests/background-config-browser.mjs",
+    "test:background-cpu": "node tests/background-cpu-browser.mjs",
+    "test:kit-timing": "node tests/kit-timing-browser.mjs",
+    "test:react": "node tests/react-browser.mjs",
+    "test:firefox": "node tests/firefox-smoke.mjs"
+  },
+  "keywords": [
+    "ascii",
+    "ascii-art",
+    "ascii-background",
+    "ascii-animation",
+    "ascii-components",
+    "ascii-ui",
+    "animated-background",
+    "hero-background",
+    "image-to-ascii",
+    "video-to-ascii",
+    "gif-to-ascii",
+    "ascii-text",
+    "character-art",
+    "canvas",
+    "webgl",
+    "generative-art",
+    "dither",
+    "dithering",
+    "bayer",
+    "blue-noise",
+    "oklab",
+    "riemersma",
+    "react",
+    "vue",
+    "svelte",
+    "agent-skill"
+  ],
+  "author": "ayangabryl",
+  "license": "MIT",
+  "sideEffects": false,
+  "homepage": "https://asciify.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayangabryl/asciify-engine.git"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/react": "^18.3.32",
+    "figlet": "^1.11.0",
+    "gifenc": "^1.0.3",
+    "gifuct-js": "^2.1.2",
+    "mediabunny": "^1.56.0",
+    "playwright": "1.63.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "terser": "^5.46.0",
+    "tsup": "^8.4.0",
+    "typescript": "~5.8.3",
+    "vitest": "^4.1.5"
+  }
+}

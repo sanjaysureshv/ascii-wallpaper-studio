@@ -1,0 +1,1 @@
+import{scenePreset as e}from"./chunk-M46RPKPG.js";var r=e({id:"contour",name:"Contour",description:"Survey lines over a slowly shifting terrain, every fifth an index line.",cellSize:11,scene:"contour",charset:" .·-~=",hover:"lantern"});export{r as contour};//# sourceMappingURL=chunk-E7RQ2DLR.js.map

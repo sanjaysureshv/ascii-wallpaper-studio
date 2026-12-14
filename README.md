@@ -1,0 +1,235 @@
+# ASCII Wallpaper Studio
+
+A free, open-source, zero-login web studio: drop an image, tune it as ASCII
+art or halftone dots, turn on cursor physics, and export a **live wallpaper**.
+Everything runs client-side, so it can be hosted for free on GitHub Pages,
+Cloudflare Pages or Vercel.
+
+## Run it
+
+There is no build step. On Windows, double-click **`Start Studio.bat`**: it starts a local
+server and opens the studio in your browser (close its window to stop it). Or run:
+
+```sh
+python serve.py --open
+# the studio is at http://localhost:5173
+```
+
+Opening `index.html` directly does not work (ES modules don't load from `file://`).
+`serve.py` turns browser caching off and live-reloads: when you save any project file, open
+pages update by themselves (CSS swaps in place; anything else reloads the page, keeping your
+settings, though an uploaded photo goes back to the default one). Any other
+static server works too (`npx serve`, VS Code Live Server…), but may need Ctrl+Shift+R
+after changes.
+To deploy, push the folder as is to GitHub Pages or Cloudflare Pages.
+
+## What works in this slice
+
+| Area | Features |
+| --- | --- |
+| Input | Preview doubles as a photo dropzone (PNG, JPG, WebP, iPhone HEIC): a ring of light characters lifts and chases while you drag, and the photo develops in a circle from where you drop it. Also file picker, paste, sample scene |
+| Preview | Toggle live ASCII output (with Save PNG) or the sharp Original photo |
+| Presets | One click: Black Hole (default), Asciify Dropzone, and the nine Asciify templates (below) |
+| Modes | ASCII (mono or sans, 7 ramps + custom text), halftone dots, Bayer 8×8 dither (square or tick marks), Riemersma dither |
+| Scenes | Halo, contour, topographic, caustics, ember horizon, still gradient, blended with your photo (screen / multiply / replace), with speed, scale and an optional beat (BPM) |
+| Click | Liquid-glass wave that bends the picture, or a seismic shockwave ring |
+| Geometry | Cell size, dot gap, 3D depth (brightness-driven parallax) |
+| Tone & color | Contrast, brightness, gamma, saturation, auto levels, invert; photo colors, vivid photo colors, mono ink, duotone; 5 brand palettes |
+| Interactivity | Static mode (draws once, 0% CPU) or live: repel / attract / swirl, radius, force; ambient wave or orbit |
+| Export | Self-contained live `.html` wallpaper; PNG at your screen size, FHD, QHD, 4K, ultrawide or phone; fullscreen mode (`F`) |
+| Sharing | Settings live in the URL hash, so "Copy share link" reproduces a look (the image is not included) |
+
+**WYSIWYG sizing:** `cellSize` is measured in CSS px on *your screen*. The preview
+frame has your screen's aspect ratio and scales cells down to fit, and PNG exports
+scale them up, so the preview, the PNG and the live wallpaper all show the same grid.
+
+**Idle cost:** the animation loop runs only while something moves. In live mode it
+sleeps once cells settle and wakes on cursor movement (unless an ambient motion is on).
+
+**Default:** opens on the Asciify Dropzone preset with `assets/default.jpg` developing in
+(falling back to `assets/black-hole.png`): save any picture as `assets/default.jpg` to change
+it. Change `DEFAULT_PRESET` in `src/ui/presets.js` to open on another preset. *Reset all
+settings* returns to it.
+
+**Base look (the Black Hole preset, `DEFAULT_CONFIG`):** monospace glyphs, 9 px cells,
+characters ` ._:;+/>=][{}*$#@`, the photo in its own colors on `#0b0b0a`, contrast 1.15, ink
+trail on the cursor, ink `#69abff` for the dropzone ring. Every preset is applied over it.
+
+**Presets** (`src/ui/presets.js`): each is a complete look over the defaults; the button of the
+preset your settings match is highlighted.
+
+| Preset | What it does |
+| --- | --- |
+| Black Hole | The base look above |
+| Asciify Dropzone | Sans glyphs at a 0.8 aspect, vivid photo colors (each cell's hue at full brightness, saturation 1.15, scaled by `0.38 + 0.62 × tone`), auto levels, brightness +0.08 |
+| Obsidian Halo | Breathing character corona around a clear middle, ivory on obsidian |
+| Wrapped Topographic | Domain-warped seismic contours pulsing at 116 BPM; click sends a shockwave |
+| Editorial Dune | 64-level Bayer 8×8 ordered dither of the photo in sand on umber |
+| Optical Wave | Click sends a liquid-glass wave that bends the picture |
+| Cyanotype Plate | Riemersma dither along a Hilbert curve on perceptual lightness, paper on Prussian blue |
+| Ember Horizon | Bayer tick screen of a horizon glow that follows the pointer |
+| Caustics Atelier | Light filaments of moving water, ink on warm bone |
+| Contour Survey | Slow survey lines with an index line every fifth |
+| Zero-WebGL SaaS | A still Bayer 8×8 surface: no animation, draws once |
+
+The template presets blend their scene with your photo (*screen*), so they work on any image
+and in exported wallpapers. Set *Scene & click → Blend* to *Replace* for the scene alone.
+Animated scenes draw at about 30 fps unless the pointer is moving, to stay light as a wallpaper.
+
+**Cursor (Interactivity → Cursor):**
+- **Trail** (default): the cursor stirs a small fluid, and in its wake sparse characters fill
+  in and dense ones open up, then settle. Strength 60%, width 30%.
+- **Glow**: exactly the Trail (same fluid, strength and width), with its wake lit from the
+  *Hot* color where it is freshly stirred to the *Tail* color as it settles, plus a soft
+  *Bloom* of light around it (0–200%).
+- **Off**.
+
+Both work in exported wallpapers. *Physics (live)* adds repel / attract / swirl on top.
+
+**Studio backdrop:** behind the studio's panels runs Asciify's *Shader Zine* background
+(`src/ui/studioBackground.js`): AMOLED-dark, a true black → very deep purple → blue → pink ink
+(`BACKGROUND_INK`) at 60% opacity over a pure black page, grain finish, lantern hover, a ring on click, dark scheme (`<html data-theme="dark">`),
+glyphs on a ramp, speed 1, 10 px cells.
+
+**Themes:** the default *Grain* theme (`styles/theme-grain.css`, after grainrad.com) puts flat,
+slightly see-through terminal panels over it: flush boxes split by 1px lines, square corners, grey
+text with white highlights, thin white-dot sliders, set in Geist Mono (Google Fonts; falls back to
+JetBrains Mono / the system monospace offline). **◐ Theme** in the top-left card switches to the
+earlier *Glass* theme (liquid glass with purple, blue and pink accents, in `styles/studio.css`),
+and the choice is remembered. A copy of the files from before the change is in
+`backup/theme-liquid-glass-2026-12-14/`. The backdrop uses
+[asciify-engine](https://github.com/ayangabryl/asciify-engine) 5.1.32 (MIT), vendored unbuilt in
+`vendor/asciify-engine` (the published npm package, integrity-checked) and reached through the
+import map in `index.html`, so there is still no build step. It loads separately: if it fails, the
+studio runs on the plain background. It pauses off screen and in hidden tabs, holds a still frame
+under reduced motion, and is removed on page unload. It is part of the studio only, not of
+exported wallpapers. To update it, replace `vendor/asciify-engine` with a newer package's
+contents.
+
+The trail fluid in `src/engine/inkTrail.js` is ported from
+[asciify-engine](https://github.com/ayangabryl/asciify-engine) (MIT), with the same constants,
+so the wake moves the same way. The halo, contour, topographic and caustics scenes in
+`src/engine/scenes.js` follow that engine's background shaders, rewritten for the CPU.
+
+**HEIC photos:** Safari decodes them natively. In other browsers the first HEIC drop
+downloads a small decoder ([heic2any](https://github.com/alexcorvi/heic2any), MIT) from
+jsDelivr; nothing is fetched for other formats. Self-host it by changing
+`HEIC_DECODER_URL` in `src/ui/imageLoader.js`.
+
+## Using the live wallpaper
+
+The exported `*-wallpaper.html` is one file with the engine, your settings and the
+image (WebP, 2048 px max) embedded. It works offline.
+
+- **Windows: [Lively Wallpaper](https://github.com/rocksdanister/lively)** (free, open source): *Add Wallpaper* → choose the `.html`. To get cursor interaction, set *Settings → Wallpaper → Wallpaper input* to *Mouse*.
+- **Wallpaper Engine** (Steam): *Create Wallpaper* → open the `.html` as a web wallpaper.
+- **macOS: [Plash](https://sindresorhus.com/plash)**: add the file as a website.
+- **Any browser:** open it and press F11.
+
+## Project structure
+
+```
+index.html                 Studio shell
+styles/studio.css          Studio UI layout and the Glass theme
+styles/theme-grain.css     Grain theme (default), layered on top; ◐ Theme turns it off
+src/
+├── main.js                Wiring: image input, engine, controls, export buttons, shortcuts
+├── engine/                Everything that also ships inside exported wallpapers
+│   ├── config.js          DEFAULT_CONFIG (single source of truth), ramps, tone mapping
+│   ├── imageProcessor.js  Samples the image to one pixel per cell (cover crop, luminance + RGB)
+│   ├── physics.js         Spring-damped cursor forces (repel / attract / swirl)
+│   ├── inkTrail.js        Cursor trail fluid (from asciify-engine, MIT)
+│   ├── scenes.js          Animated scenes: halo, contour, topographic, caustics, horizon, gradient
+│   ├── ditherRenderer.js  Bayer 8×8 and Riemersma (Hilbert curve) dither renderers
+│   ├── asciiRenderer.js   Glyph renderer
+│   ├── dotRenderer.js     Halftone renderer
+│   └── engine.js          Renderer registry, grid building, on-demand animation loop, renderStill()
+├── export/
+│   ├── htmlExporter.js    Inlines engine/*.js + config + image into one .html
+│   ├── pngExporter.js     Resolution presets + still render
+│   └── download.js
+├── state/shareLink.js     Config ⇄ URL hash
+└── ui/
+    ├── controls.js        Declarative CONTROL_SCHEMA → rendered, bound controls
+    ├── presets.js         Presets (complete looks) and brand palettes
+    ├── studioBackground.js  Asciify Shader Zine backdrop behind the studio
+    ├── sounds.js          Click sounds for options (Web Audio, no files); "♪ Sound" cycles Bubble / Glass / Off
+    ├── liquidMetalButton.js  Liquid Metal hover effect on the Live wallpaper button: the authored
+    │                      document in an allow-scripts-only iframe, SHA-256 checked, sized to the
+    │                      button, shown only while the mouse is over it; loads when the mouse enters
+    │                      the Export box and unloads a few seconds after it leaves
+src/effects/liquid-metal-button/liquid-metal-button.html
+                           Authored Liquid Metal Button source, kept byte-for-byte (sha256 76624e881a3a…)
+    ├── dropRing.js        Character-ring border of the dropzone (idle / drag-over / hidden)
+    ├── imageLoader.js     Photo decoding incl. HEIC fallback
+    └── sampleImage.js     Procedural sample scene
+```
+
+### Engine module rules
+
+`htmlExporter.js` builds the wallpaper by fetching `src/engine/*.js`, removing
+`import` lines and `export` keywords, and concatenating them into one classic
+`<script>`. So engine files must:
+
+1. put imports at the top and import only from sibling engine files,
+2. use top-level names that are unique across the engine folder,
+3. not touch the studio's DOM (they run on their own in the wallpaper).
+
+If you add an engine file, add it to `ENGINE_MODULES` in `htmlExporter.js` in dependency order.
+
+### Adding an effect
+
+Renderers register through `registerRenderer()` in `engine.js`:
+
+```js
+registerRenderer({
+  id: 'myEffect',
+  name: 'My effect',
+  tier: 'free', // or 'pro' later
+  measureCell(ctx, cellPx, cfg) { return { cw: cellPx, ch: cellPx }; },
+  draw(ctx, grid, dx, dy, cfg) {
+    // grid: { n, order, tone, color, glyph, hx, hy, cellPx, ... }
+    // dx/dy: per-cell offsets from physics + parallax + ambient motion
+  },
+});
+```
+
+Then add its id to the `mode` segmented control in `src/ui/controls.js`.
+
+## Performance notes
+
+Measured at 1536×864 with 12 px cells (about 15.7k ASCII cells), Chromium:
+
+| Case | Draw time |
+| --- | --- |
+| ASCII, realistic image (≈200–400 colors after quantization) | ~15 ms |
+| ASCII mono / duotone | ~15 ms |
+| Halftone, original colors | ~11 ms |
+| ASCII, pure random-noise image (4k+ colors), worst case | ~38 ms |
+
+Cells are drawn in color-grouped order, so `fillStyle` changes once per color, not once per cell.
+The natural next step for bigger grids is a glyph atlas (`drawImage`) or the WebGL path below.
+
+## Roadmap
+
+- Edge-aware hybrid mode (Sobel contours drawn as `/ \ | -`, dots for shading)
+- WebGL renderer for very dense grids and shader effects
+- Pro packs (CRT curvature, chromatic aberration, fluid, audio reactive, AI depth maps) loaded
+  through the same registry, unlocked with a license key checked by a small serverless function
+  and kept in `localStorage`, with no accounts
+- Port to Vite + TypeScript once a build step is worth it: the modules already map 1:1 to `.ts` files
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+Third-party code included here keeps its own license:
+
+- [asciify-engine](https://github.com/ayangabryl/asciify-engine) (MIT), in `vendor/asciify-engine`
+  with its LICENSE; the cursor trail in `src/engine/inkTrail.js` is ported from it.
+- Liquid Metal Button from [ThreeUI](https://github.com/MengTo/threeui) (`@designcodeio/threeui`,
+  MIT, © 2026 Meng To), in `src/effects/liquid-metal-button/` with its
+  [LICENSE](src/effects/liquid-metal-button/LICENSE).
+
+Fonts are loaded from Google Fonts at runtime and not bundled: Geist Mono (the Grain theme) and
+Inter (the Liquid Metal label), both under the SIL Open Font License.

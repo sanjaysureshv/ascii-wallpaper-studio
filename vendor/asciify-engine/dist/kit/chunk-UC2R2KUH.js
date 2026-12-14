@@ -1,0 +1,1 @@
+import{scenePreset as e}from"./chunk-M46RPKPG.js";var r=e({id:"halo",name:"Halo",description:"A corona breathes slowly round the middle, its rays turning; the centre stays empty for a headline.",cellSize:11,scene:"halo",charset:" .·:-=+*",hover:"lantern",middle:!1,feather:.12});export{r as halo};//# sourceMappingURL=chunk-UC2R2KUH.js.map

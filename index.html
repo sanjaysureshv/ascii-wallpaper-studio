@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASCII Wallpaper Studio</title>
+  <meta name="description" content="Free, open-source, zero-login studio: turn any image into an interactive ASCII or halftone live wallpaper." />
+  <link rel="stylesheet" href="styles/studio.css" />
+  <!-- Grain theme (default): flat terminal panels in Geist Mono, layered over studio.css.
+       The ◐ Theme button turns it off to get the liquid-glass look back. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300..600&display=swap" />
+  <link rel="stylesheet" href="styles/theme-grain.css" id="theme-grain" />
+  <script>document.getElementById('theme-grain').disabled = localStorage.getItem('studio.theme') === 'glass';</script>
+  <!-- asciify-engine is vendored (no build step); this lets code import it by its package name -->
+  <script type="importmap">{ "imports": { "asciify-engine/kit": "./vendor/asciify-engine/dist/kit.js" } }</script>
+</head>
+<body>
+  <div class="studio-bg" id="studio-bg" aria-hidden="true"></div>
+
+  <aside class="side side-left" id="side-left">
+    <div class="dock-intro">
+      <header class="dock-head">
+        <h1>ASCII<span>/</span><wbr>WALLPAPER<span>_</span><wbr>STUDIO</h1>
+        <p>Free · open source · no login.</p>
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/*,.heic,.heif" hidden />
+        <small class="source-name" id="source-name">No photo yet</small>
+        <div class="head-toggles">
+          <button type="button" class="sound-toggle" id="sound-toggle" data-silent aria-pressed="true" title="Click sounds when you pick an option: Bubble, Glass or Off">♪ Sound: Bubble</button>
+          <button type="button" class="sound-toggle" id="theme-toggle" title="Switch the studio's look: Grain or Glass">◐ Theme: Grain</button>
+        </div>
+      </header>
+      <footer class="dock-foot" title="Double-click a slider to reset it">Drop or paste a photo anywhere · <kbd>F</kbd> fullscreen · <kbd>H</kbd> hide panels</footer>
+    </div>
+
+    <details class="group presets" open>
+      <summary>Presets</summary>
+      <div class="preset-list" id="preset-list" role="radiogroup" aria-label="Presets"></div>
+    </details>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="frame" id="frame" data-state="empty">
+      <canvas id="preview" aria-label="Wallpaper preview"></canvas>
+      <img class="original" id="original" alt="Original photo" hidden />
+      <canvas class="ring" id="ring" aria-hidden="true"></canvas>
+
+      <div class="dz-empty" id="dz-empty">
+        <span class="dz-icon" aria-hidden="true">↑</span>
+        <strong>Drop any photo</strong>
+        <span class="dz-hint">PNG, JPG, WebP or iPhone HEIC</span>
+        <div class="dz-actions">
+          <button class="primary" id="pick" type="button">Choose file</button>
+          <button class="ghost" id="sample" type="button">Sample</button>
+        </div>
+      </div>
+
+      <div class="file-chip" id="file-chip" hidden><span class="dot" aria-hidden="true"></span><span id="file-chip-name"></span></div>
+
+      <div class="frame-tools" id="frame-tools" hidden>
+        <div class="seg" role="radiogroup" aria-label="Preview">
+          <button type="button" id="view-ascii" role="radio">ASCII</button>
+          <button type="button" id="view-original" role="radio">Original</button>
+        </div>
+        <span class="tools-divider" aria-hidden="true"></span>
+        <button type="button" id="tool-upload" title="Choose another photo">Upload</button>
+        <button type="button" id="tool-png" title="Save as PNG">PNG</button>
+        <button type="button" id="tool-clear" title="Remove photo">Clear</button>
+      </div>
+    </div>
+    <div class="statusbar" id="status" aria-live="off"></div>
+    <button class="dock-toggle" id="dock-toggle" type="button" title="Toggle panel (H)" aria-label="Toggle panel">☰</button>
+  </main>
+
+  <aside class="side side-right" id="side-right"></aside>
+
+  <aside class="dock" id="dock">
+    <div id="controls"></div>
+
+    <details class="group export" open>
+      <summary>Export</summary>
+      <div class="stack">
+        <div class="lm-slot" id="lm-slot">
+          <button class="primary" id="export-html" type="button" title="Interactive, self-contained .html wallpaper">Live wallpaper (.html)</button>
+        </div>
+        <p class="hint">For Lively, Wallpaper Engine or Plash.</p>
+        <div class="row2">
+          <select id="png-size" aria-label="PNG resolution"></select>
+          <button id="export-png" type="button">Save PNG</button>
+        </div>
+        <div class="row2">
+          <button id="fullscreen" type="button">Fullscreen <kbd>F</kbd></button>
+          <button id="share" type="button">Copy share link</button>
+        </div>
+        <button class="ghost" id="reset" type="button">Reset all settings</button>
+      </div>
+    </details>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

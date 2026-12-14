@@ -1,0 +1,1 @@
+import{scenePreset as e}from"./chunk-M46RPKPG.js";var r=e({id:"mesh",name:"Mesh",description:"Four soft lights on slow paths: a gradient mesh written in characters.",cellSize:11,scene:"mesh",charset:" .:-=+*#%@",hover:"trail"});export{r as mesh};//# sourceMappingURL=chunk-RJCG5EU5.js.map

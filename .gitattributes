@@ -1,0 +1,6 @@
+# Keep LF line endings everywhere (no CRLF conversion on Windows checkouts)
+* text=auto eol=lf
+*.bat text eol=crlf
+
+# The Liquid Metal source is checked by SHA-256 at runtime: keep its bytes exactly as committed
+src/effects/liquid-metal-button/liquid-metal-button.html -text
