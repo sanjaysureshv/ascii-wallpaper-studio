@@ -5,8 +5,8 @@
  * that loads is kept in the cache. Offline, the studio is served from that cache, so after one
  * visit it opens and exports without a connection. Fonts from Google are cached the same way.
  */
-const CACHE = 'studio-v1';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/logo.svg', 'icons/icon-192.png', 'assets/black-hole.png'];
+const CACHE = 'studio-v2';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/favicon-48.png', 'assets/black-hole.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

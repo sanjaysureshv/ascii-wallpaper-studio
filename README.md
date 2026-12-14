@@ -1,4 +1,4 @@
-<p align="center"><img src="icons/logo.svg" width="112" height="112" alt="ASCII Wallpaper Studio logo: a black hole drawn in halftone dots"></p>
+<p align="center"><img src="icons/icon-512.png" width="128" height="128" alt="ASCII Wallpaper Studio logo: the 94 printable ASCII characters, densest in the middle, with one lit row ending in an amber cursor"></p>
 
 # ASCII Wallpaper Studio – free live wallpaper maker
 
@@ -188,7 +188,7 @@ styles/studio.css          Studio UI layout and the Glass theme
 styles/theme-grain.css     Grain theme (default), layered on top; ◐ Theme turns it off
 themes/liquid-glass/       Snapshot of the original Glass version (reference only)
 docs/                      demo.mp4, preview.png (link previews)
-icons/                     Logo (SVG) and app icons
+icons/                     Logo and app icons (PNG)
 manifest.webmanifest, sw.js  Install as an app; offline support (network first, then cache)
 sitemap.xml                For search engines (submit it in Google Search Console)
 src/

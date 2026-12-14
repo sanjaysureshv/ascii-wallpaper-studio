@@ -497,4 +497,4 @@ kbd {
 }
 
 /* Logo mark before the studio name */
-.dock-head h1 .logo { width: 18px; height: 18px; margin: -3px 8px 0 0; vertical-align: middle; border-radius: 4px; }
+.dock-head h1 .logo { width: 26px; height: 26px; margin: -5px 9px -3px 0; vertical-align: middle; border-radius: 4px; }
