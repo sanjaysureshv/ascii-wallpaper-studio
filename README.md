@@ -5,6 +5,9 @@ art or halftone dots, turn on cursor physics, and export a **live wallpaper**.
 Everything runs client-side, so it can be hosted for free on GitHub Pages,
 Cloudflare Pages or Vercel.
 
+**Try it live: https://sanjaysureshv.github.io/ascii-wallpaper-studio/** (GitHub Pages, served
+straight from the `main` branch; every push updates it within a minute or two).
+
 ## Run it
 
 There is no build step. On Windows, double-click **`Start Studio.bat`**: it starts a local
