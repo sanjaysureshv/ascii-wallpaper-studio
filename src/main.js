@@ -1,7 +1,7 @@
 import { createEngine } from './engine/engine.js';
 import { DEFAULT_CONFIG, normalizeConfig } from './engine/config.js';
 import { CONTROL_SCHEMA, buildControls } from './ui/controls.js';
-import { PRESETS, DEFAULT_PRESET } from './ui/presets.js';
+import { PRESETS, DEFAULT_LOOK } from './ui/presets.js';
 import { mountStudioBackground, destroyStudioBackground } from './ui/studioBackground.js';
 import { mountLiquidMetal } from './ui/liquidMetalButton.js';
 import { initUiSounds, playSound, soundStyle, setSoundStyle, SOUND_STYLES } from './ui/sounds.js';
@@ -24,8 +24,8 @@ const MAX_BYTES = 40 * 1024 * 1024;
 const DEVELOP_MS = 900;
 
 /** The look the studio opens with and "Reset all settings" returns to. */
-const startLook = () => normalizeConfig({ ...DEFAULT_CONFIG, ...PRESETS.find((p) => p.id === DEFAULT_PRESET).config });
-// A share link (#c=…) wins; otherwise open on the default preset
+const startLook = () => normalizeConfig({ ...DEFAULT_CONFIG, ...DEFAULT_LOOK });
+// A share link (#c=…) wins; otherwise open on the default look
 let config = /[#&]c=/.test(location.hash) ? readConfigFromHash() : startLook();
 let source = null; // the decoded photo (HTMLImageElement or canvas)
 let sourceName = '';
@@ -369,7 +369,7 @@ $('#share').addEventListener('click', async () => {
 
 $('#reset').addEventListener('click', () => {
   applyConfig(startLook());
-  toast('Back to the Asciify Dropzone preset');
+  toast('Back to the default look');
 });
 
 /* ---------- Fullscreen + panel ---------- */

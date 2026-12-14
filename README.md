@@ -83,7 +83,7 @@ To deploy, push the folder as is to GitHub Pages or Cloudflare Pages.
 | --- | --- |
 | Input | Preview doubles as a photo dropzone (PNG, JPG, WebP, iPhone HEIC): a ring of light characters lifts and chases while you drag, and the photo develops in a circle from where you drop it. Also file picker, paste, sample scene |
 | Preview | Toggle live ASCII output (with Save PNG) or the sharp Original photo |
-| Presets | One click: Black Hole, Asciify Dropzone (default), and the nine Asciify templates (below) |
+| Presets | One click: Black Hole, Asciify Dropzone, and the nine Asciify templates (below) |
 | Modes | ASCII (mono or sans, 7 ramps + custom text), halftone dots, Bayer 8×8 dither (square or tick marks), Riemersma dither |
 | Scenes | Halo, contour, topographic, caustics, ember horizon, still gradient, blended with your photo (screen / multiply / replace), with speed, scale and an optional beat (BPM) |
 | Click | Liquid-glass wave that bends the picture, or a seismic shockwave ring |
@@ -100,9 +100,10 @@ scale them up, so the preview, the PNG and the live wallpaper all show the same 
 **Idle cost:** the animation loop runs only while something moves. In live mode it
 sleeps once cells settle and wakes on cursor movement (unless an ambient motion is on).
 
-**Default:** opens on the Asciify Dropzone preset with `assets/default.jpg` developing in
-(falling back to `assets/black-hole.png`): save any picture as `assets/default.jpg` to change
-it. Change `DEFAULT_PRESET` in `src/ui/presets.js` to open on another preset. *Reset all
+**Default:** opens on its own look (`DEFAULT_LOOK` in `src/ui/presets.js`: sans glyphs from the
+detailed ramp at 7 px cells, vivid photo colors, auto levels, brightness +0.08, ink trail; sound
+off), with no preset selected, and `assets/default.jpg` developing in (falling back to
+`assets/black-hole.png`): save any picture as `assets/default.jpg` to change it. *Reset all
 settings* returns to it.
 
 **Base look (the Black Hole preset, `DEFAULT_CONFIG`):** monospace glyphs, 9 px cells,
@@ -115,7 +116,7 @@ preset your settings match is highlighted.
 | Preset | What it does |
 | --- | --- |
 | Black Hole | The base look above |
-| Asciify Dropzone | Sans glyphs at a 0.8 aspect, 7 px cells, the detailed character ramp, vivid photo colors (each cell's hue at full brightness, saturation 1.15, scaled by `0.38 + 0.62 × tone`), auto levels, brightness +0.08 |
+| Asciify Dropzone | Sans glyphs at a 0.8 aspect, vivid photo colors (each cell's hue at full brightness, saturation 1.15, scaled by `0.38 + 0.62 × tone`), auto levels, brightness +0.08 |
 | Obsidian Halo | Breathing character corona around a clear middle, ivory on obsidian |
 | Wrapped Topographic | Domain-warped seismic contours pulsing at 116 BPM; click sends a shockwave |
 | Editorial Dune | 64-level Bayer 8×8 ordered dither of the photo in sand on umber |

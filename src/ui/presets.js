@@ -1,13 +1,15 @@
 import { RAMPS } from '../engine/config.js';
 
 /**
- * Presets: complete looks applied over DEFAULT_CONFIG (the Black Hole look). The studio opens on
- * DEFAULT_PRESET, and "Reset all settings" returns to it.
+ * Presets: complete looks applied over DEFAULT_CONFIG (the Black Hole look).
+ * The studio opens on DEFAULT_LOOK, which is not a preset (so no preset is selected at first),
+ * and "Reset all settings" returns to it.
  * The template presets after it follow the nine Asciify hero templates (https://asciify.org/templates),
  * applied to your photo: scenes are blended with 'screen', so the photo shows through. Set the Scene
  * blend to 'replace' for the template alone.
  */
-export const DEFAULT_PRESET = 'dropzone';
+/** The opening look, applied over DEFAULT_CONFIG: fine 7 px sans glyphs from the detailed ramp, vivid photo colors, ink trail */
+export const DEFAULT_LOOK = { font: 'sans', ramp: RAMPS.detailed, cellSize: 7, colorMode: 'vivid', levels: true, brightness: 0.08 };
 
 export const PRESETS = [
   {
@@ -19,8 +21,8 @@ export const PRESETS = [
   {
     id: 'dropzone',
     name: 'Asciify Dropzone',
-    hint: 'Fine 7 px sans glyphs from the detailed ramp, vivid photo colors, ink trail (default)',
-    config: { font: 'sans', ramp: RAMPS.detailed, cellSize: 7, colorMode: 'vivid', levels: true, brightness: 0.08 },
+    hint: 'Sans glyphs, vivid photo colors, ink trail',
+    config: { font: 'sans', colorMode: 'vivid', levels: true, brightness: 0.08 },
   },
   {
     id: 'halo',
