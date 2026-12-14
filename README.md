@@ -1,14 +1,47 @@
-# ASCII Wallpaper Studio
+# ASCII Wallpaper Studio – free live wallpaper maker
 
-A free, open-source, zero-login web studio: drop an image, tune it as ASCII
-art or halftone dots, turn on cursor physics, and export a **live wallpaper**.
-Everything runs client-side, so it can be hosted for free on GitHub Pages,
-Cloudflare Pages or Vercel.
+[![Live site](https://img.shields.io/badge/try%20it-live-white?style=flat-square)](https://sanjaysureshv.github.io/ascii-wallpaper-studio/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+![No build step](https://img.shields.io/badge/build-none-lightgrey?style=flat-square)
+![No login](https://img.shields.io/badge/login-not%20needed-success?style=flat-square)
 
-**Try it live: https://sanjaysureshv.github.io/ascii-wallpaper-studio/** (GitHub Pages, served
-straight from the `main` branch; every push updates it within a minute or two).
+Turn any photo into an **animated, interactive ASCII art or halftone wallpaper**, right in your
+browser. Drop an image, pick a preset, play with the cursor trail and click waves, then download
+it as a **live `.html` wallpaper** (for Lively Wallpaper, Wallpaper Engine or Plash) or a
+**PNG up to 4K**. Free, open source, no login, no upload: everything runs on your device.
 
-## Run it
+### ▶ [Open the studio](https://sanjaysureshv.github.io/ascii-wallpaper-studio/)
+
+[![Demo: presets, ink trail, glow cursor, halftone, Liquid Metal download button and themes (52 s)](docs/preview.png)](https://sanjaysureshv.github.io/ascii-wallpaper-studio/docs/demo.mp4)
+
+*Click the picture to watch the 52-second demo ([docs/demo.mp4](docs/demo.mp4)).*
+
+## Features
+
+- **ASCII, halftone and dither** modes: mono or sans glyphs, 7 character ramps or your own,
+  dots, Bayer 8×8 and Riemersma dither
+- **11 one-click presets**, from Black Hole and Asciify Dropzone to Optical Wave and Ember Horizon
+- **Interactive**: an ink **trail** or a **glow** follows the cursor, clicks send a liquid wave or
+  a shockwave, optional physics (repel, pull, swirl)
+- **Animated scenes**: halo, contour, topographic, caustics, ember horizon, with a beat (BPM)
+- **Color**: photo, vivid, mono ink or duotone, 5 palettes, contrast, gamma, auto levels
+- **Export**: one self-contained live `.html` wallpaper, or PNG at your screen size, FHD, QHD,
+  4K, ultrawide or phone size; settings travel in a share link
+- Two studio looks (**Grain** and **Glass**), click sounds, and a Liquid Metal download button
+
+## Set it as your desktop wallpaper
+
+1. In the studio, click **Live wallpaper (.html)** to download your wallpaper.
+2. **Windows:** install [Lively Wallpaper](https://www.rocksdanister.com/lively/) (free, also in
+   the Microsoft Store), click **+ Add Wallpaper**, choose the `.html` file and click it to apply.
+   For the cursor effects, turn on *Settings → Wallpaper → Wallpaper input → Mouse*.
+   **Wallpaper Engine** (Steam) works too: create a *Web* wallpaper from the file.
+3. **macOS:** add the `.html` file as a website in [Plash](https://sindresorhus.com/plash) (free).
+4. Prefer a still image? Click **Save PNG** and set it as your wallpaper the usual way.
+
+The downloaded file works offline and doesn't need the studio afterwards.
+
+## Run it locally
 
 There is no build step. On Windows, double-click **`Start Studio.bat`**: it starts a local
 server and opens the studio in your browser (close its window to stop it). Or run:
@@ -100,7 +133,7 @@ text with white highlights, thin white-dot sliders, set in Geist Mono (Google Fo
 JetBrains Mono / the system monospace offline). **◐ Theme** in the top-left card switches to the
 earlier *Glass* theme (liquid glass with purple, blue and pink accents, in `styles/studio.css`),
 and the choice is remembered. A copy of the files from before the change is in
-`backup/theme-liquid-glass-2026-12-14/`. The backdrop uses
+`themes/liquid-glass/` (see [themes/README.md](themes/README.md)). The backdrop uses
 [asciify-engine](https://github.com/ayangabryl/asciify-engine) 5.1.32 (MIT), vendored unbuilt in
 `vendor/asciify-engine` (the published npm package, integrity-checked) and reached through the
 import map in `index.html`, so there is still no build step. It loads separately: if it fails, the
@@ -135,6 +168,9 @@ image (WebP, 2048 px max) embedded. It works offline.
 index.html                 Studio shell
 styles/studio.css          Studio UI layout and the Glass theme
 styles/theme-grain.css     Grain theme (default), layered on top; ◐ Theme turns it off
+themes/liquid-glass/       Snapshot of the original Glass version (reference only)
+docs/                      demo.mp4, preview.png (link previews), favicon.svg
+sitemap.xml                For search engines (submit it in Google Search Console)
 src/
 ├── main.js                Wiring: image input, engine, controls, export buttons, shortcuts
 ├── engine/                Everything that also ships inside exported wallpapers
