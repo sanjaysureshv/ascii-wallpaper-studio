@@ -1,6 +1,6 @@
 /**
  * Interface sounds when you pick an option, made on the fly with Web Audio (no audio files).
- * Two sets: 'bubble' (round, soft pops; the default) and 'glass' (light glassy ticks). In each,
+ * Two sets: 'bubble' (round, soft pops) and 'glass' (light glassy ticks). Off by default. In each,
  * presets chime, switches rise or fall, everything else taps. Sliders and colour pickers stay
  * silent. The choice ('bubble' | 'glass' | 'off') is remembered in localStorage.
  */
@@ -14,8 +14,9 @@ let lastAt = 0;
 
 function readStyle() {
   const v = localStorage.getItem(STORE_KEY);
-  if (v === 'off' || v === 'glass') return v;
-  return 'bubble'; // default, and what the old 'on' setting becomes
+  if (v === 'bubble' || v === 'glass' || v === 'off') return v;
+  if (v === 'on') return 'bubble'; // the old on/off setting
+  return 'off'; // default: silent until the visitor turns sounds on
 }
 
 function audio() {

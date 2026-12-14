@@ -19,8 +19,8 @@ export const PRESETS = [
   {
     id: 'dropzone',
     name: 'Asciify Dropzone',
-    hint: 'Sans glyphs, vivid photo colors, ink trail (default)',
-    config: { font: 'sans', colorMode: 'vivid', levels: true, brightness: 0.08 },
+    hint: 'Fine 7 px sans glyphs from the detailed ramp, vivid photo colors, ink trail (default)',
+    config: { font: 'sans', ramp: RAMPS.detailed, cellSize: 7, colorMode: 'vivid', levels: true, brightness: 0.08 },
   },
   {
     id: 'halo',
