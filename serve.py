@@ -90,6 +90,7 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         '.css': 'text/css',
         '.html': 'text/html',
         '.json': 'application/json',
+        '.webmanifest': 'application/manifest+json',
         '.svg': 'image/svg+xml',
         '.webp': 'image/webp',
     }

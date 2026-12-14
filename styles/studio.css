@@ -495,3 +495,6 @@ kbd {
   .dock .group { flex: 0 0 min(86vw, 330px); scroll-snap-align: start; overflow-y: auto; }
   .group.wide { columns: 2; }
 }
+
+/* Logo mark before the studio name */
+.dock-head h1 .logo { width: 18px; height: 18px; margin: -3px 8px 0 0; vertical-align: middle; border-radius: 4px; }

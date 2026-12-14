@@ -34,6 +34,7 @@ let state = 'empty'; // 'empty' | 'developing' | 'done'
 let view = 'ascii'; // 'ascii' | 'original'
 let dragging = false;
 let developTimer = 0;
+let loadToken = 0; // the newest load wins (a slow sample must not replace a photo opened since)
 
 /* ---------- Preview frame: same aspect as the user's screen ---------- */
 function fitFrame() {
@@ -166,8 +167,10 @@ async function loadFile(file, origin) {
   const before = state;
   ring.setMode('over');
   if (isHeic(file)) toast('Converting HEIC photo…');
+  const token = ++loadToken;
   try {
     const { img, url } = await decodeImageFile(file);
+    if (token !== loadToken) return URL.revokeObjectURL(url);
     showImage(img, url, file.name || 'photo', origin);
   } catch (err) {
     toast(err.message || 'Could not read that image');
@@ -185,11 +188,13 @@ const DEFAULT_IMAGES = [
 ];
 
 async function loadSample(origin) {
+  const token = ++loadToken;
   for (const { url, name } of DEFAULT_IMAGES) {
     try {
       const img = new Image();
       img.src = url;
       await img.decode();
+      if (token !== loadToken) return;
       showImage(img, img.src, name, origin);
       return;
     } catch {
@@ -197,6 +202,7 @@ async function loadSample(origin) {
     }
   }
   // Offline or no assets: fall back to the procedural scene
+  if (token !== loadToken) return;
   const sample = createSampleImage();
   showImage(sample, sample.toDataURL('image/jpeg', 0.9), 'sample.jpg', origin);
 }
@@ -267,6 +273,14 @@ window.addEventListener('paste', (e) => {
   const file = [...(e.clipboardData?.files || [])].find(isSupportedImage);
   if (file) loadFile(file);
 });
+
+// Installed as an app: a photo opened with it from Windows (Open with › ASCII Wallpaper Studio)
+// arrives here (manifest.webmanifest › file_handlers)
+if ('launchQueue' in window) {
+  window.launchQueue.setConsumer(async ({ files }) => {
+    if (files?.length) loadFile(await files[0].getFile());
+  });
+}
 
 /* ---------- Status ---------- */
 function updateStatus() {
@@ -421,3 +435,10 @@ window.addEventListener('pagehide', destroyStudioBackground);
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) mountStudioBackground($('#studio-bg'), frame);
 });
+
+// Installable app with offline support (sw.js). Not on the local dev server, where the
+// service worker would get in the way of live reload; add ?sw to the URL to test it there.
+const localDev = ['localhost', '127.0.0.1'].includes(location.hostname) && !new URLSearchParams(location.search).has('sw');
+if ('serviceWorker' in navigator && !localDev) {
+  navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Offline mode unavailable:', err));
+}

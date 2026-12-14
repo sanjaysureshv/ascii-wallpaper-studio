@@ -1,3 +1,5 @@
+<p align="center"><img src="icons/logo.svg" width="112" height="112" alt="ASCII Wallpaper Studio logo: a black hole drawn in halftone dots"></p>
+
 # ASCII Wallpaper Studio – free live wallpaper maker
 
 [![Live site](https://img.shields.io/badge/try%20it-live-white?style=flat-square)](https://sanjaysureshv.github.io/ascii-wallpaper-studio/)
@@ -28,6 +30,22 @@ it as a **live `.html` wallpaper** (for Lively Wallpaper, Wallpaper Engine or Pl
 - **Export**: one self-contained live `.html` wallpaper, or PNG at your screen size, FHD, QHD,
   4K, ultrawide or phone size; settings travel in a share link
 - Two studio looks (**Grain** and **Glass**), click sounds, and a Liquid Metal download button
+
+## Install it as a PC app
+
+The studio installs like a normal app, with its own window, Start menu entry and taskbar icon.
+Once installed it also **works offline**.
+
+1. Open the [studio](https://sanjaysureshv.github.io/ascii-wallpaper-studio/) in **Chrome** or **Edge**.
+2. Click the **Install** icon at the right of the address bar (a monitor with a down arrow), or
+   open the browser menu and choose **Cast, save and share → Install page as app** (Chrome) or
+   **Apps → Install this site as an app** (Edge).
+3. Open it from the Start menu or pin it to the taskbar. To remove it, right-click it in the
+   Start menu and choose **Uninstall**.
+
+Once installed, you can also right-click any photo in File Explorer and choose
+**Open with → ASCII Wallpaper Studio**. Updates arrive by themselves the next time you open it
+online. On a Mac, Chrome and Edge install it the same way; in Safari use **File → Add to Dock**.
 
 ## Set it as your desktop wallpaper
 
@@ -169,7 +187,9 @@ index.html                 Studio shell
 styles/studio.css          Studio UI layout and the Glass theme
 styles/theme-grain.css     Grain theme (default), layered on top; ◐ Theme turns it off
 themes/liquid-glass/       Snapshot of the original Glass version (reference only)
-docs/                      demo.mp4, preview.png (link previews), favicon.svg
+docs/                      demo.mp4, preview.png (link previews)
+icons/                     Logo (SVG) and app icons
+manifest.webmanifest, sw.js  Install as an app; offline support (network first, then cache)
 sitemap.xml                For search engines (submit it in Google Search Console)
 src/
 ├── main.js                Wiring: image input, engine, controls, export buttons, shortcuts
