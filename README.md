@@ -14,9 +14,11 @@ it as a **live `.html` wallpaper** (for Lively Wallpaper, Wallpaper Engine or Pl
 
 ### ▶ [Open the studio](https://sanjaysureshv.github.io/ascii-wallpaper-studio/)
 
-[![Demo: presets, ink trail, glow cursor, halftone, Liquid Metal download button and themes (52 s)](docs/preview.png)](https://sanjaysureshv.github.io/ascii-wallpaper-studio/docs/demo.mp4)
+[![Demo: presets, ink trail, glow cursor, halftone, Liquid Metal download button and themes (52 s)](docs/preview.png)](https://sanjaysureshv.github.io/ascii-wallpaper-studio/)
 
-*Click the picture to watch the 52-second demo ([docs/demo.mp4](docs/demo.mp4)).*
+https://github.com/user-attachments/assets/826938e9-bee0-4ef1-b3e5-eb33474e9487
+
+*52-second demo: presets, ink trail, glow cursor, halftone, Liquid Metal download button and themes ([docs/demo.mp4](docs/demo.mp4)).*
 
 ## Features
 
