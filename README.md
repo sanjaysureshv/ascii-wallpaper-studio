@@ -193,7 +193,7 @@ themes/liquid-glass/       Snapshot of the original Glass version (reference onl
 docs/                      demo.mp4, preview.png (link previews)
 icons/                     Logo and app icons (PNG)
 manifest.webmanifest, sw.js  Install as an app; offline support (network first, then cache)
-sitemap.xml                For search engines (submit it in Google Search Console)
+robots.txt, sitemap.xml   For search engines (submit sitemap.xml in Google Search Console)
 src/
 ├── main.js                Wiring: image input, engine, controls, export buttons, shortcuts
 ├── engine/                Everything that also ships inside exported wallpapers
@@ -210,6 +210,9 @@ src/
 │   ├── htmlExporter.js    Inlines engine/*.js + config + image into one .html
 │   ├── pngExporter.js     Resolution presets + still render
 │   └── download.js
+├── effects/liquid-metal-button/
+│   ├── liquid-metal-button.html  Authored Liquid Metal Button source, kept byte-for-byte (sha256 76624e881a3a…)
+│   └── LICENSE
 ├── state/shareLink.js     Config ⇄ URL hash
 └── ui/
     ├── controls.js        Declarative CONTROL_SCHEMA → rendered, bound controls
@@ -220,8 +223,6 @@ src/
     │                      document in an allow-scripts-only iframe, SHA-256 checked, sized to the
     │                      button, shown only while the mouse is over it; loads when the mouse enters
     │                      the Export box and unloads a few seconds after it leaves
-src/effects/liquid-metal-button/liquid-metal-button.html
-                           Authored Liquid Metal Button source, kept byte-for-byte (sha256 76624e881a3a…)
     ├── dropRing.js        Character-ring border of the dropzone (idle / drag-over / hidden)
     ├── imageLoader.js     Photo decoding incl. HEIC fallback
     └── sampleImage.js     Procedural sample scene
